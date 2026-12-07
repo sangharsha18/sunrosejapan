@@ -1878,3 +1878,218 @@ section { padding: var(--section-pad); }
     .map-cta { right: 14px; bottom: 14px; }
     .fab-order { right: 16px; bottom: 80px; }
 }
+
+/* ===================== NEW: MOBILE accordion cards ===================== */
+@media (max-width: 768px) {
+
+    /* soft page background so the cards float */
+    body { background: #f6f0e1; }
+
+    /* ---------- each section = its own colored card ---------- */
+    #about, #menus, #offers, #access, #reservation {
+        margin: 14px 12px !important;
+        padding: 20px 18px 20px 20px !important;
+        border-radius: 22px;
+        border: 1px solid rgba(0,0,0,0.05);
+        border-left: 5px solid var(--acc);
+        box-shadow: 0 8px 24px rgba(60,40,10,0.08);
+        overflow: hidden;
+        text-align: left;
+    }
+    #about       { --acc: #eaad06; background: #fffdf5 !important; margin-top: 18px !important; }
+    #menus       { --acc: #f26a1b; background: #fff3e6 !important; }
+    #offers      { --acc: #b5483a; background: #fdefea !important; }
+    #access      { --acc: #4f8a5b; background: #edf4ec !important; }
+    #reservation { --acc: #eaad06; background: #1d1610 !important; }
+
+    /* ---------- small label + title row ---------- */
+    .acc-title { margin-bottom: 0; }
+    #about .gold-line, #menus .gold-line, #offers .gold-line, #access .gold-line { display: none; }
+    #about .section-label, #menus .section-label, #offers .section-label,
+    #access .section-label, #reservation .section-label {
+        font-size: 11px !important;
+        letter-spacing: 2.5px !important;
+        margin-bottom: 8px;
+        text-align: left;
+        color: var(--acc);
+    }
+    #reservation .section-label { color: var(--gold-light); }
+
+    #about .section-title, #menus .section-title, #offers .section-title,
+    #access .section-title, #reservation .section-title {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.28em;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 54px 0 56px;
+        font-size: 23px;
+        font-weight: 400;
+        text-align: left;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    #reservation .section-title { color: #ffffff; }
+    #reservation .section-title span { color: var(--gold-light); }
+
+    /* icon circle (left) */
+    .acc-title::before {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+        font-size: 21px;
+        line-height: 1;
+    }
+    #offers .acc-title::before      { content: '\1F381'; }
+    #access .acc-title::before      { content: '\1F4CD'; }
+    #reservation .acc-title::before { content: '\1F4C5'; }
+
+    /* arrow circle (right): down = closed, up = open */
+    .acc-title::after {
+        content: '\25BE';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid var(--acc);
+        border-radius: 50%;
+        color: var(--acc);
+        font-size: 18px;
+        line-height: 1;
+        font-weight: 400;
+        transition: background .25s ease, color .25s ease;
+    }
+    .acc-title[aria-expanded="true"]::after {
+        content: '\25B4';
+        background: var(--acc);
+        color: #ffffff;
+    }
+    #reservation .acc-title[aria-expanded="true"]::after { color: #1d1610; }
+
+    /* ---------- closed = short ---------- */
+    #about.m-collapsed .about-text > :not(.section-label):not(.gold-line):not(.section-title),
+    #about.m-collapsed .about-img-wrap,
+    #menus.m-collapsed .menus-header .section-desc,
+    #menus.m-collapsed .menus-grid,
+    #offers.m-collapsed .offers-flex,
+    #access.m-collapsed .access-layout,
+    #reservation.m-collapsed .section-desc,
+    #reservation.m-collapsed .reservation-cards {
+        display: none !important;
+    }
+    #about.m-collapsed .about-layout { gap: 0; }
+    #about .about-text { padding-right: 0; }
+    #menus .menus-header { margin-bottom: 0; text-align: left; }
+    #menus .menus-header .section-desc { margin: 14px 0 0; }
+    #reservation .section-desc { margin: 14px 0 0; text-align: left; }
+
+    /* ---------- open = tidy spacing + soft fade ---------- */
+    section:not(.m-collapsed) .section-inner { animation: accFade .35s ease both; }
+    #about:not(.m-collapsed) .about-layout,
+    #offers:not(.m-collapsed) .offers-flex,
+    #access:not(.m-collapsed) .access-layout { margin-top: 20px; }
+    #about:not(.m-collapsed) .about-layout { gap: 28px; }
+    #menus:not(.m-collapsed) .menus-header { margin-bottom: 20px; }
+    #reservation:not(.m-collapsed) .reservation-cards { margin-top: 24px; }
+    #access:not(.m-collapsed) .access-layout { gap: 24px; }
+
+    /* shorter menu cards when opened */
+    #menus .menu-card img { height: 140px !important; }
+    #menus .menu-card-label { padding: 16px 18px 4px; }
+    #menus .menu-card-description { padding: 0 18px 16px; }
+    #menus .menu-card-title { padding: 14px 18px; }
+    #menus .menus-grid { gap: 14px; }
+
+    @keyframes accFade {
+        from { opacity: 0; transform: translateY(-6px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+}
+
+/* ===================== NEW: short titles (desktop keeps long titles) ===================== */
+.t-short { display: none !important; }
+
+@media (max-width: 768px) {
+
+    /* short header: hide the long title, show the short one */
+    #about .section-title, #menus .section-title,
+    #offers .section-title, #access .section-title {
+        font-size: 0 !important;
+        column-gap: 0;
+    }
+    #about .section-title > span:not(.t-short),
+    #menus .section-title > span:not(.t-short),
+    #offers .section-title > span:not(.t-short),
+    #access .section-title > span:not(.t-short) { display: none !important; }
+    .section-title .t-short { display: inline !important; font-size: 23px; }
+
+    /* no icon on About and Menus -> title starts at the left edge */
+    #about .section-title, #menus .section-title { padding-left: 0; }
+
+    /* ---------- menu items = separate small cards ---------- */
+    #menus .menus-grid { grid-template-columns: 1fr !important; gap: 12px; }
+    #menus .menus-grid .menu-card,
+    #menus .menus-grid .menu-card:nth-child(n) {
+        grid-column: auto !important;
+        width: 100% !important;
+        justify-self: stretch !important;
+    }
+    #menus .menu-card {
+        display: grid !important;
+        grid-template-columns: 92px 1fr;
+        min-height: 92px;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.05);
+        box-shadow: 0 4px 14px rgba(60,40,10,0.07);
+    }
+    #menus .menu-card img {
+        width: 92px;
+        height: 100% !important;
+        min-height: 92px;
+        object-fit: cover;
+    }
+    #menus .menu-card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 10px 14px;
+        min-width: 0;
+    }
+    #menus .menu-card-title {
+        order: -1;
+        background: transparent;
+        color: var(--text-dark);
+        padding: 0;
+        border-radius: 0;
+        font-size: 17px;
+        font-weight: 600;
+        text-transform: none;
+    }
+    #menus .menu-card-arrow { color: var(--acc); font-size: 24px; }
+    #menus .menu-card-label {
+        padding: 3px 0 0;
+        font-size: 12px !important;
+        letter-spacing: 0.4px;
+        color: #8a6d1a;
+        text-transform: none;
+    }
+    #menus .menu-card-description { display: none; }
+}

@@ -1,147 +1,205 @@
+/* =====================================================================
+   order.css — SEASIDE CREAM + GOLD (matches sunrosejapan.com/seaSide)
+   Complete file: base + design. Replace the whole old order.css.
+===================================================================== */
+
 /* ===================== RESET & VARIABLES ===================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --gold: #eaad06;
-  --gold-light: #E8C97A;
-  --gold-pale: #FAF3E0;
-  --gold-dim: #d5c29e;
-  --white: #FFFFFF;
-  --off-white: #FDFBF7;
-  --text-dark: #111111;
-  --text-muted: #8a7a5a;
-  --border: rgba(201, 168, 76, 0.2);
-  --border-strong: rgba(201, 168, 76, 0.5);
+  --gold: #e8b33a;
+  --gold-hover: #d9a02a;
+  --gold-deep: #9a6a00;
+  --gold-pale: #fbf1d4;
+  --gold-dim: #d9c28a;
+  --orange: #ee7b45;
+  --orange-hover: #dc6a34;
+  --cream: #faf6ea;
+  --white: #ffffff;
+  --ink: #1c1a16;
+  --muted: #7a6b4e;
+  --border: rgba(232, 179, 58, 0.35);
+  --border-strong: rgba(232, 179, 58, 0.85);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'DM Sans', sans-serif;
   --max: 1140px;
-  --radius: 4px;
-  --radius-lg: 12px;
-  --transition: 0.35s ease;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --transition: 0.3s ease;
 }
 
 html { scroll-behavior: smooth; }
 
-body {
+body.order-page {
   font-family: var(--sans);
-  background: var(--off-white);
-  color: var(--text-dark);
-  font-size: 16px;            /* was 30px */
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16px;
   line-height: 1.7;
   overflow-x: hidden;
 }
 
-a { text-decoration: none; color: inherit; }
+body.order-page a { text-decoration: none; color: inherit; }
 
 /* ===================== HEADER ===================== */
-.seaside-page-header {
+body.order-page .seaside-page-header {
   position: relative;
   width: 100%;
-  height: 84px;
+  min-height: 84px;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 66px;
-  background: #1a1208;
-  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 56px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
 }
 
-.seaside-brand {
+body.order-page .seaside-brand {
   display: inline-flex;
-  flex-direction: column;
-  color: #f5ead5;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
   transition: opacity 0.25s ease;
 }
-.seaside-brand:hover { opacity: 0.8; }
+body.order-page .seaside-brand:hover { opacity: 0.8; }
 
-.seaside-brand-name {
-  font-family: var(--serif);
-  font-size: 32px;
+body.order-page .seaside-brand-name {
+  font-family: var(--sans);
+  font-size: 30px;
   font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: 0.12em;
-}
-
-.seaside-brand-branch {
-  margin-top: 8px;
-  margin-left: 74px;
-  font-family: var(--sans);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
   line-height: 1;
-  color: #d7aa4b;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
-.seaside-main-nav { display: flex; align-items: center; gap: 34px; }
-
-.seaside-main-nav a,
-.seaside-main-nav .glf-button {
-  color: rgba(255, 255, 255, 0.75);
+body.order-page .seaside-brand-branch {
+  margin: 0;
   font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  transition: color 0.25s ease;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--gold);
 }
-.seaside-main-nav a:hover,
-.seaside-main-nav .glf-button:hover { color: var(--gold-light); }
 
-/* ===================== SECTION HEADER ===================== */
-.section-header {
+body.order-page .seaside-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+body.order-page .seaside-main-nav a {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+body.order-page .seaside-main-nav a:hover { color: var(--gold-deep); }
+
+/* 予約 = gold pill (3rd link) */
+body.order-page .seaside-main-nav a:nth-of-type(3) {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+}
+body.order-page .seaside-main-nav a:nth-of-type(3):hover {
+  background: var(--gold-hover);
+  color: var(--ink);
+}
+
+/* 注文 / ORDER = orange pill (Gloria adds its own style, so !important) */
+body.order-page .seaside-main-nav .glf-button {
+  display: inline-block !important;
+  background: var(--orange) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 10px 22px !important;
+  border-radius: 999px !important;
+  font-family: var(--sans) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  line-height: 1.7 !important;
+  transition: background 0.25s ease !important;
+}
+body.order-page .seaside-main-nav .glf-button:hover {
+  background: var(--orange-hover) !important;
+  color: #ffffff !important;
+}
+
+/* ===================== SECTION HEADINGS ===================== */
+body.order-page .section-header {
   text-align: center;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 40px 24px 24px;
+  padding: 32px 20px 4px;
 }
 
-.section-eyebrow {
+body.order-page .section-eyebrow {
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
+  font-weight: 600;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 12px;
+  color: var(--gold-deep);
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
 }
-.section-eyebrow::before,
-.section-eyebrow::after { content: ''; width: 32px; height: 1px; background: var(--gold-dim); }
-
-.section-header h2 {
-  font-family: var(--serif);
-  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 8px;
+body.order-page .section-eyebrow::before,
+body.order-page .section-eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
 }
-.section-header h2 em { font-style: italic; color: var(--gold); }
 
-.section-header p {
-  font-size: 15px;
-  color: var(--text-muted);
-  font-weight: 300;
-  max-width: 480px;
+body.order-page .section-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+body.order-page .section-header h2 em { font-style: italic; color: var(--gold); }
+
+body.order-page .section-header p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 400;
   margin: 0 auto;
 }
 
 /* ===================== ORDER CARDS ===================== */
-.order-grid {
+body.order-page .order-grid {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 16px 24px 48px;
+  padding: 18px 20px 32px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: 28px;
+  gap: 26px;
 }
 
-.order-card {
-  flex: 0 1 380px;
+body.order-page .order-card {
+  flex: 0 1 400px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -149,12 +207,13 @@ a { text-decoration: none; color: inherit; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 40px 32px 32px;
+  padding: 38px 30px 30px;
   position: relative;
+  box-shadow: 0 6px 22px rgba(120, 90, 20, 0.07);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
-.order-card::before {
+body.order-page .order-card::before {
   content: '';
   position: absolute;
   top: 0; left: 30px; right: 30px;
@@ -162,276 +221,249 @@ a { text-decoration: none; color: inherit; }
   background: linear-gradient(to right, transparent, var(--gold), transparent);
 }
 
-.order-card:hover {
+body.order-page .order-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 60px rgba(26,18,8,0.1), 0 0 0 1px var(--border-strong);
+  box-shadow: 0 22px 50px rgba(150, 110, 20, 0.18);
   border-color: var(--border-strong);
 }
 
-/* Official (takeout) card: dark */
-.order-card.is-official { background: var(--text-dark); border-color: rgba(201,168,76,0.4); }
-.order-card.is-official::before { background: linear-gradient(to right, transparent, var(--gold-light), transparent); }
-.order-card.is-official:hover { box-shadow: 0 24px 60px rgba(234,173,6,0.15), 0 0 0 1px var(--gold); border-color: var(--gold); }
+/* Official card: warm cream-gold, stronger gold border */
+body.order-page .order-card.is-official {
+  background: linear-gradient(160deg, #fff8e3 0%, #ffffff 70%);
+  border: 2px solid var(--gold);
+}
 
-.order-badge {
+body.order-page .order-badge {
   position: absolute;
-  top: -13px; left: 50%;
+  top: -14px; left: 50%;
   transform: translateX(-50%);
-  background: var(--gold);
-  color: var(--text-dark);
+  background: var(--orange);
+  color: #ffffff;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
   padding: 4px 16px;
   border-radius: 20px;
   white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(238, 123, 69, 0.35);
 }
 
-.order-icon {
-  width: 72px; height: 72px;
-  border-radius: 18px;
+body.order-page .order-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 2rem;
-  margin-bottom: 18px;
+  font-size: 1.7rem;
+  margin-bottom: 14px;
   flex-shrink: 0;
   background: var(--gold-pale);
   border: 1px solid var(--border);
 }
-.order-card.is-official .order-icon { background: rgba(234,173,6,0.12); border-color: rgba(234,173,6,0.3); }
 
-.order-name {
+body.order-page .order-name {
   font-family: var(--serif);
-  font-size: 1.7rem;
-  font-weight: 400;
+  font-size: 1.6rem;
+  font-weight: 600;
   line-height: 1.2;
   margin-bottom: 8px;
+  color: var(--ink);
 }
-.order-card.is-official .order-name { color: var(--white); }
 
-.order-desc {
-  font-size: 15px;
-  color: var(--text-muted);
-  font-weight: 300;
-  line-height: 1.7;
-  margin-bottom: 24px;
+body.order-page .order-desc {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.65;
+  margin-bottom: 16px;
+  flex: 0 0 auto;
+}
+
+/* Info lines inside cards */
+body.order-page .order-card .order-points {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
   flex: 1;
 }
-.order-card.is-official .order-desc { color: rgba(255,255,255,0.6); }
+body.order-page .order-card .order-points .order-point {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--gold-deep);
+  margin: 0 0 8px;
+  padding: 0;
+}
+body.order-page .order-card .order-points .order-point:last-child { margin-bottom: 0; }
 
 /* ===================== BUTTONS ===================== */
-.order-btn {
+/* Default = solid gold (Tottokun, Uber Eats, Rocket Now) */
+body.order-page .order-btn {
   display: inline-block;
   width: 100%;
-  padding: 14px 24px;
+  padding: 14px 20px;
   background: var(--gold);
-  color: var(--text-dark);
+  color: var(--ink);
+  border: none;
+  border-radius: var(--radius);
   font-family: var(--sans);
   font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
   text-align: center;
   cursor: pointer;
-  border-radius: var(--radius);
   transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
 }
-.order-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(234,173,6,0.3); }
+body.order-page .order-btn:hover {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(232, 179, 58, 0.4);
+}
 
-.order-card:not(.is-official) .order-btn { background: transparent; color: #9a6f00; border: 1px solid var(--gold); }
-.order-card:not(.is-official) .order-btn:hover { background: var(--gold); color: var(--text-dark); }
+/* Official (Gloria) button = orange, same as the 注文 button on the main site */
+body.order-page .glf-button.order-btn {
+  display: inline-block !important;
+  width: 100% !important;
+  padding: 14px 20px !important;
+  background: var(--orange) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  font-family: var(--sans) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+body.order-page .glf-button.order-btn:hover {
+  background: var(--orange-hover) !important;
+  box-shadow: 0 8px 22px rgba(238, 123, 69, 0.4) !important;
+}
 
 /* ===================== INFO BANNER ===================== */
-.info-banner { max-width: var(--max); margin: 0 auto 64px; padding: 0 24px; }
+body.order-page .info-banner {
+  max-width: var(--max);
+  margin: 0 auto 44px;
+  padding: 0 20px;
+}
 
-.info-banner-inner {
+body.order-page .info-banner-inner {
   border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--gold-pale), var(--off-white));
-  padding: 24px 32px;
+  background: linear-gradient(135deg, #fff8e3, #ffffff);
+  padding: 24px 30px;
   display: flex;
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
+  box-shadow: 0 6px 22px rgba(120, 90, 20, 0.06);
 }
 
-.info-icon { font-size: 1.8rem; }
-.info-text { flex: 1; min-width: 220px; }
+body.order-page .info-icon { font-size: 1.8rem; }
+body.order-page .info-text { flex: 1; min-width: 220px; }
 
-.info-text strong {
+body.order-page .info-text strong {
   display: block;
   font-family: var(--serif);
   font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: 4px;
+  color: var(--ink);
+}
+body.order-page .info-text p {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
-.info-text p { font-size: 14px; color: var(--text-muted); font-weight: 400; line-height: 1.6; }
-
-.info-call {
+body.order-page .info-call {
   display: inline-block;
   padding: 12px 24px;
-  background: var(--text-dark);
-  color: var(--gold-light);
+  background: var(--gold);
+  color: var(--ink);
   font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  border-radius: var(--radius);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
   white-space: nowrap;
-  transition: background var(--transition), color var(--transition);
+  transition: background var(--transition);
 }
-.info-call:hover { background: var(--gold); color: var(--text-dark); }
+body.order-page .info-call:hover { background: var(--orange); color: #ffffff; }
 
 /* ===================== BACK TO TOP ===================== */
-#backToTop {
+body.order-page #backToTop {
   position: fixed;
   bottom: 28px; right: 28px;
   width: 48px; height: 48px;
   background: var(--gold);
-  color: var(--text-dark);
+  color: var(--ink);
   border: none;
   border-radius: 50%;
   cursor: pointer;
   display: none;
   align-items: center; justify-content: center;
-  box-shadow: 0 4px 24px rgba(234,173,6,0.45);
+  box-shadow: 0 4px 22px rgba(232, 179, 58, 0.5);
   z-index: 99;
 }
 
 /* ===================== FOOTER ===================== */
-.footer {
-  background: var(--text-dark);
+body.order-page .footer {
+  background:#F5EDD6;
   color: var(--gold-dim);
   text-align: center;
-  padding: 32px 24px;
+  padding: 30px 24px;
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   font-weight: 300;
-  border-top: 1px solid rgba(234,173,6,0.15);
 }
-.footer a { color: var(--gold); }
+body.order-page .footer a { color: var(--gold); }
+/* ===================== FULL-WIDTH FIX ===================== */
+html {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body.order-page {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body.order-page .seaside-page-header,
+body.order-page .footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 0 !important;
+}
 
 /* ===================== MOBILE ===================== */
-@media (max-width: 600px) {
-  .seaside-page-header { height: 70px; padding: 0 24px; }
-  .seaside-brand-name { font-size: 25px; }
-  .seaside-brand-branch { margin-top: 6px; margin-left: 55px; font-size: 7px; }
-  .seaside-main-nav { gap: 14px; }
-  .seaside-main-nav a, .seaside-main-nav .glf-button { font-size: 11px; }
+@media (max-width: 700px) {
+  body.order-page .seaside-page-header { padding: 12px 18px; min-height: 70px; }
+  body.order-page .seaside-brand-name { font-size: 23px; }
+  body.order-page .seaside-brand-branch { font-size: 13px; }
+  body.order-page .seaside-main-nav { gap: 12px; }
+  body.order-page .seaside-main-nav a { font-size: 12px; }
+  body.order-page .seaside-main-nav a:nth-of-type(3) { padding: 7px 14px; }
+  body.order-page .seaside-main-nav .glf-button {
+    font-size: 12px !important;
+    padding: 7px 14px !important;
+  }
 
-  .section-header { padding: 32px 20px 16px; }
-  .order-grid { padding: 12px 20px 36px; gap: 22px; }
-  .order-card { flex: 1 1 100%; padding: 34px 24px 28px; }
-  .info-banner { padding: 0 20px; }
-  .info-banner-inner { padding: 22px 20px; }
-  .info-call { width: 100%; text-align: center; }
+  body.order-page .section-header { padding: 24px 18px 0; }
+  body.order-page .order-grid { padding: 14px 16px 24px; gap: 20px; }
+  body.order-page .order-card { flex: 1 1 100%; padding: 32px 22px 26px; }
+  body.order-page .info-banner { padding: 0 16px; }
+  body.order-page .info-banner-inner { padding: 22px 20px; }
+  body.order-page .info-call { width: 100%; text-align: center; }
 }
-
-/* =====================================================================
-   OVERRIDES (win over shared.css; scoped with body.order-page)
-===================================================================== */
-
-/* --- Compact section headings (takeout + delivery) --- */
-body.order-page .section-header { padding: 20px 20px 4px; }
-body.order-page .section-eyebrow { font-size: 10px; margin-bottom: 6px; }
-body.order-page .section-header h2 {
-  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-  line-height: 1.2;
-  margin-bottom: 4px;
-}
-body.order-page .section-header p {
-  font-size: 14px;
-  line-height: 1.5;
-  max-width: none;
-}
-
-/* --- Cards: no forced height, tighter padding --- */
-body.order-page .order-grid { padding: 14px 20px 28px; gap: 24px; }
-body.order-page .takeout-section .order-card,
-body.order-page .delivery-section .order-card {
-  min-height: 0;
-  padding: 32px 28px 28px;
-}
-body.order-page .delivery-section .order-card { flex: 0 1 360px; }
-body.order-page .takeout-section .order-card { flex: 0 1 400px; }
-
-body.order-page .order-icon,
-body.order-page .delivery-section .order-icon {
-  width: 60px; height: 60px; font-size: 1.7rem;
-  border-radius: 16px; margin-bottom: 14px;
-}
-body.order-page .order-name,
-body.order-page .delivery-section .order-name { font-size: 1.5rem; margin-bottom: 6px; }
-body.order-page .order-desc,
-body.order-page .delivery-section .order-desc {
-  font-size: 14px; line-height: 1.6; margin-bottom: 16px;
-}
-
-/* --- Buttons: normal case, no wide letter-spacing --- */
-body.order-page .order-btn,
-body.order-page .delivery-section .order-btn {
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  padding: 13px 20px;
-}
-
-/* --- Nav ORDER button: match HOME / MENU / 予約 (Gloria adds its own orange style) --- */
-body.order-page .seaside-main-nav .glf-button {
-  background: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  min-width: 0 !important;
-  height: auto !important;
-  border-radius: 0 !important;
-  color: rgba(255, 255, 255, 0.75) !important;
-  font-family: var(--sans) !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: none !important;
-}
-body.order-page .seaside-main-nav .glf-button:hover { color: var(--gold-light) !important; }
-
-/* --- Info banner --- */
-body.order-page .info-banner { margin-bottom: 40px; }
-body.order-page .info-call { font-size: 15px; padding: 11px 22px; }
-
-@media (max-width: 600px) {
-  body.order-page .section-header { padding: 16px 20px 0; }
-  body.order-page .order-grid { padding: 12px 16px 24px; gap: 18px; }
-  body.order-page .delivery-section .order-card,
-  body.order-page .takeout-section .order-card { flex: 1 1 100%; padding: 28px 22px 24px; }
-}
-
-/* --- Info lines inside delivery cards (same look as the card description) --- */
-body.order-page .order-card .order-points {
-  width: 100% !important;
-  margin: 0 0 18px !important;
-  padding: 14px 0 0 !important;
-  border-top: 1px solid var(--border) !important;
-  text-align: center !important;
-  flex: 1;
-}
-body.order-page .order-card .order-points .order-point {
-  font-family: var(--sans) !important;
-  font-size: 13px !important;
-  font-weight: 300 !important;
-  line-height: 1.6 !important;
-  color: var(--text-muted) !important;
-  margin: 0 0 8px !important;
-  padding: 0 !important;
-}
-body.order-page .order-card .order-points .order-point:last-child { margin-bottom: 0 !important; }
-
-/* --- Takeout card: a bit taller, more breathing room --- */
-body.order-page .takeout-section .order-card {
-  flex: 0 1 420px;
-  min-height: 460px;
-  padding: 44px 36px 36px;
-}
-body.order-page .takeout-section .order-icon { margin-bottom: 18px; }
-body.order-page .takeout-section .order-name { margin-bottom: 10px; }
-body.order-page .takeout-section .order-desc { margin-bottom: 20px; flex: 0 0 auto; }
-body.order-page .order-card.is-official .order-points { border-top-color: rgba(234,173,6,0.25) !important; }
-body.order-page .order-card.is-official .order-points .order-point { color: rgba(255,255,255,0.6) !important; }
