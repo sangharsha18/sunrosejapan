@@ -514,3 +514,15 @@ body { padding-left: 0 !important; padding-right: 0 !important; }
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
 }
+/* ===== One bar ===== */
+:root { --header-h: 0px; }
+.lunch-head { padding-top: 48px; }
+.menu-nav { top: 0; flex-wrap: nowrap; justify-content: safe center; align-items: center; overflow-x: auto; }
+.menu-nav a { flex: none; white-space: nowrap; }
+.menu-nav .bar-logo { font: 600 22px 'Cormorant Garamond', serif; margin-right: 12px; }
+.menu-nav .bar-order { background: #f26a1b; color: #fff; font-weight: 700; position: sticky; right: 0; }
+.curry-select-label { text-transform: none; letter-spacing: 0; color: #8a6500; margin-bottom: 0; }
+/* Win over style.css and shared.css */
+.lunch-head { padding: 48px 20px 32px !important; margin-top: 0 !important; }
+.menu-nav { top: 0 !important; flex-wrap: nowrap !important; justify-content: safe center !important; }
+.category-section { scroll-margin-top: 80px !important; }

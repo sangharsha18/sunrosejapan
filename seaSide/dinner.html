@@ -9,10 +9,19 @@
   <link rel="stylesheet" href="theme-cream.css">
   <link rel="stylesheet" href="dinner.css">
   <link rel="stylesheet" href="shared.css">
+<style>
+.set-curry-link {display:inline-block;color:#8a6500;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.shared-curry-choices {max-width:960px;margin:32px auto;padding:24px 20px;scroll-margin-top:100px;color:#1d1610;background:#fffdf5;border-top:1px solid rgba(234,173,6,.45);border-bottom:1px solid rgba(234,173,6,.45);}
+.shared-curry-choices h2 {font:600 28px/1.35 var(--serif,serif);margin:0 0 8px;}
+.shared-curry-choices p {font-size:14px;margin:0 0 16px;}
+.shared-curry-list {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:0;margin:0;}
+.shared-curry-list li {padding:10px 0;border-bottom:1px solid rgba(234,173,6,.28);font-size:14px;overflow-wrap:anywhere;}
+@media(min-width:800px){.shared-curry-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;}}
+</style>
 </head>
 <body>
 
-<header class="header" id="header">
+<header class="header" id="header" style="display:none !important">
     <a href="index.html#home" class="logo">SUNROSE<span>Seaside</span></a>
     <ul class="nav" id="nav">
         <li><a href="index.html#home" data-ja="ホーム" data-en="Home" data-hi="होम" data-ko="홈" data-es="Inicio">ホーム</a></li>
@@ -79,14 +88,16 @@
 
 <!-- ═══════════════════════════ STICKY CATEGORY NAV ═══════════════════════════ -->
 <nav class="menu-nav">
+  <a class="bar-logo" href="index.html">SUNROSE</a>
   <a href="#dinner-sets" data-ja="ディナーセット" data-en="Dinner Sets" data-hi="डिनर सेट" data-ko="디너 세트" data-es="Sets de Cena">ディナーセット</a>
+  <a href="#curry" data-ja="カレー" data-en="Curry" data-hi="करी" data-ko="커리" data-es="Curry">カレー</a>
   <a href="#salad" data-ja="サラダ" data-en="Salad" data-hi="सलाद" data-ko="샐러드" data-es="Ensalada">サラダ</a>
   <a href="#tandoori" data-ja="タンドリー" data-en="Tandoori" data-hi="तंदूरी" data-ko="탄두리" data-es="Tandoori">タンドリー</a>
   <a href="#snacks" data-ja="おつまみ" data-en="Snacks" data-hi="स्नैक्स" data-ko="안주" data-es="Aperitivos">おつまみ</a>
   <a href="#naan" data-ja="ナン" data-en="Naan" data-hi="नान" data-ko="난" data-es="Naan">ナン</a>
-  <a href="#curry" data-ja="カレー" data-en="Curry" data-hi="करी" data-ko="커리" data-es="Curry">カレー</a>
   <a href="#rice" data-ja="ビリヤニ＆ライス" data-en="Biryani &amp; Rice" data-hi="बिरयानी और चावल" data-ko="비리야니 &amp; 라이스" data-es="Biryani y Arroz">ビリヤニ＆ライス</a>
   <a href="#soup" data-ja="スープ" data-en="Soup" data-hi="सूप" data-ko="수프" data-es="Sopa">スープ</a>
+  <a class="bar-order" href="order.html" data-ja="注文" data-en="Order" data-hi="ऑर्डर" data-ko="주문" data-es="Pedir">注文</a>
 </nav>
 
 <!-- ════════════════════════ DINNER SETS ════════════════════════ -->
@@ -103,10 +114,7 @@
     <div class="menu-item-body">
       <h2 data-ja="スペシャルセット" data-en="Special Set" data-hi="Special Set" data-ko="Special Set" data-es="Special Set">スペシャルセット</h2>
       <p class="desc">Salad · Tandoori Chicken · Naan · Half Rice · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーをお選びください" data-en="Choose Your Curry" data-hi="अपनी करी चुनें" data-ko="커리를 선택하세요" data-es="Elija su Curry">カレーをお選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Pork Curry</option><option>Dal Curry</option><option>Mutton Curry</option><option>Saag Pork Curry</option><option>Seafood Curry</option><option>Mixed Vegetable Curry</option><option>Saag Paneer Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを1種お選びください" data-en="Choose any 1 curry" data-hi="1 करी चुनें" data-ko="커리 1종을 선택하세요" data-es="Elija 1 curry">お好きなカレーを1種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥1,880</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -119,10 +127,7 @@
     <div class="menu-item-body">
       <h2 data-ja="チーズナンセット" data-en="Cheese Naan Set" data-hi="Cheese Naan Set" data-ko="Cheese Naan Set" data-es="Cheese Naan Set">チーズナンセット</h2>
       <p class="desc">Cheese Naan · Salad · Fried Egg · Half Rice · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーをお選びください" data-en="Choose Your Curry" data-hi="अपनी करी चुनें" data-ko="커리를 선택하세요" data-es="Elija su Curry">カレーをお選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Pork Curry</option><option>Dal Curry</option><option>Mutton Curry</option><option>Saag Pork Curry</option><option>Seafood Curry</option><option>Mixed Vegetable Curry</option><option>Saag Paneer Curry</option><option>Aloo Baingan Curry</option><option>Keema Curry</option><option>Saag Mutton Curry</option><option>Prawn Curry</option><option>Chana Masala Curry</option><option>Mutton Masala Curry</option><option>Butter Paneer Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを1種お選びください" data-en="Choose any 1 curry" data-hi="1 करी चुनें" data-ko="커리 1종을 선택하세요" data-es="Elija 1 curry">お好きなカレーを1種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥2,280</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -135,10 +140,7 @@
     <div class="menu-item-body">
       <h2 data-ja="レディースセット" data-en="Ladies' Set" data-hi="Ladies' Set" data-ko="Ladies' Set" data-es="Ladies' Set">レディースセット</h2>
       <p class="desc">Salad · Chicken Tikka · Naan · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーをお選びください" data-en="Choose Your Curry" data-hi="अपनी करी चुनें" data-ko="커리를 선택하세요" data-es="Elija su Curry">カレーをお選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Keema Curry</option><option>Aloo Gobi Curry</option><option>Aloo Baingan Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを1種お選びください" data-en="Choose any 1 curry" data-hi="1 करी चुनें" data-ko="커리 1종을 선택하세요" data-es="Elija 1 curry">お好きなカレーを1種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥1,780</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -151,10 +153,7 @@
     <div class="menu-item-body">
       <h2 data-ja="サンローズスペシャルセット" data-en="Sunrose Special Set" data-hi="Sunrose Special Set" data-ko="Sunrose Special Set" data-es="Sunrose Special Set">サンローズスペシャルセット</h2>
       <p class="desc">Salad · Tandoori Chicken · Roast Pork · Naan · Rice · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーをお選びください" data-en="Choose Your Curry" data-hi="अपनी करी चुनें" data-ko="커리를 선택하세요" data-es="Elija su Curry">カレーをお選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Pork Curry</option><option>Dal Curry</option><option>Mutton Curry</option><option>Saag Pork Curry</option><option>Seafood Curry</option><option>Mixed Vegetable Curry</option><option>Saag Paneer Curry</option><option>Aloo Baingan Curry</option><option>Keema Curry</option><option>Saag Mutton Curry</option><option>Prawn Curry</option><option>Chana Masala Curry</option><option>Mutton Masala Curry</option><option>Butter Paneer Curry</option><option>Saag Chicken Curry</option><option>Saag Prawn Curry</option><option>Chicken Bharta Curry</option><option>Saag Keema Curry</option><option>Daily Special Curry</option><option>Saag Seafood Curry</option><option>Kadai Paneer Curry</option><option>Aloo Gobi Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを1種お選びください" data-en="Choose any 1 curry" data-hi="1 करी चुनें" data-ko="커리 1종을 선택하세요" data-es="Elija 1 curry">お好きなカレーを1種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥2,080</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -167,10 +166,7 @@
     <div class="menu-item-body">
       <h2 data-ja="おすすめセット" data-en="Recommended Set" data-hi="Recommended Set" data-ko="Recommended Set" data-es="Recommended Set">おすすめセット</h2>
       <p class="desc">Salad · Tandoori Chicken · Roast Pork · Fried Egg · Rice · Cheese Naan · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーを2種お選びください" data-en="Choose Any 2 Curries" data-hi="कोई भी 2 करी चुनें" data-ko="커리 2종을 선택하세요" data-es="Elija 2 Currys">カレーを2種お選びください</span>
-        <select class="curry-select"><option value="">Select 1st Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Pork Curry</option><option>Dal Curry</option><option>Mutton Curry</option><option>Saag Pork Curry</option><option>Seafood Curry</option><option>Mixed Vegetable Curry</option><option>Saag Paneer Curry</option><option>Aloo Baingan Curry</option><option>Keema Curry</option><option>Saag Mutton Curry</option><option>Prawn Curry</option><option>Chana Masala Curry</option><option>Mutton Masala Curry</option><option>Butter Paneer Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを2種お選びください" data-en="Choose any 2 curries" data-hi="2 करी चुनें" data-ko="커리 2종을 선택하세요" data-es="Elija 2 currys">お好きなカレーを2種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥2,680</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -183,10 +179,7 @@
     <div class="menu-item-body">
       <h2 data-ja="カップルセット" data-en="Couple Set" data-hi="Couple Set" data-ko="Couple Set" data-es="Couple Set">カップルセット</h2>
       <p class="desc">2 Salads · Tandoori Chicken · Tandoori Prawn · 2 Naan · 2 Rice · Dessert · 2 Soft Drinks</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーを2種お選びください" data-en="Choose Any 2 Curries" data-hi="कोई भी 2 करी चुनें" data-ko="커리 2종을 선택하세요" data-es="Elija 2 Currys">カレーを2種お選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Pork Curry</option><option>Dal Curry</option><option>Mutton Curry</option><option>Saag Pork Curry</option><option>Seafood Curry</option><option>Mixed Vegetable Curry</option><option>Saag Paneer Curry</option><option>Prawn Curry</option><option>Chana Masala Curry</option><option>Mutton Masala Curry</option><option>Butter Paneer Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを2種お選びください" data-en="Choose any 2 curries" data-hi="2 करी चुनें" data-ko="커리 2종을 선택하세요" data-es="Elija 2 currys">お好きなカレーを2種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥5,080</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="2名様用" data-en="For Two" data-hi="For Two" data-ko="2인용" data-es="Para Dos">2名様用</span></span>
@@ -199,7 +192,7 @@
     <div class="menu-item-body">
       <h2 data-en="Sun Set" data-es="Set Sol" data-hi="सन सेट" data-ja="サンセット" data-ko="선 세트">サンセット</h2>
       <p class="desc">2 Curries · Salad · Naan · Half Rice · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap"><span class="curry-select-label" data-en="Choose 2 Curries" data-es="Elija 2 currys" data-hi="2 करी चुनें" data-ja="カレーを2種お選びください" data-ko="커리 2종을 선택하세요">カレーを2種お選びください</span><div class="curry-select-row"><select class="curry-select"><option value="">Select 1st Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Chicken Bharta</option><option>Saag Chicken</option><option>Chicken Tikka Masala</option><option>Kadai Chicken (Boneless)</option><option>Kadai Chicken (Bone-in)</option><option>Keema Curry</option><option>Saag Keema</option><option>Pork Curry</option><option>Saag Pork</option><option>Mutton Curry</option><option>Saag Mutton</option><option>Seafood Curry</option><option>Saag Seafood</option><option>Prawn Curry</option><option>Saag Prawn</option><option>Mix Vegetable Curry</option><option>Aloo Baigan</option><option>Saag Paneer</option><option>Chana Masala</option><option>Butter Paneer</option><option>Dal Curry</option></select><select class="curry-select"><option value="">Select 2nd Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Chicken Bharta</option><option>Saag Chicken</option><option>Chicken Tikka Masala</option><option>Kadai Chicken (Boneless)</option><option>Kadai Chicken (Bone-in)</option><option>Keema Curry</option><option>Saag Keema</option><option>Pork Curry</option><option>Saag Pork</option><option>Mutton Curry</option><option>Saag Mutton</option><option>Seafood Curry</option><option>Saag Seafood</option><option>Prawn Curry</option><option>Saag Prawn</option><option>Mix Vegetable Curry</option><option>Aloo Baigan</option><option>Saag Paneer</option><option>Chana Masala</option><option>Butter Paneer</option><option>Dal Curry</option></select></div></div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを2種お選びください" data-en="Choose any 2 curries" data-hi="2 करी चुनें" data-ko="커리 2종을 선택하세요" data-es="Elija 2 currys">お好きなカレーを2種お選びください</a></div>
       <div class="menu-item-footer"><div><div class="price">¥1,790</div><div class="price-note" data-en="Tax included" data-es="Impuestos incluidos" data-hi="कर सहित" data-ja="税込" data-ko="세금 포함">税込</div></div><span class="includes-tag" data-en="Dessert &amp; Drink" data-es="Postre y Bebida" data-hi="Dessert &amp; Drink" data-ja="デザート＆ドリンク" data-ko="디저트 &amp; 음료">デザート＆ドリンク</span></div>
     </div>
   </div>
@@ -209,7 +202,7 @@
     <div class="menu-item-body">
       <h2 data-en="Rose Set" data-es="Set Rosa" data-hi="रोज़ सेट" data-ja="ローズセット" data-ko="로즈 세트">ローズセット</h2>
       <p class="desc">2 Curries · Salad · Chicken Tikka · Naan · Half Rice · Soft Drink</p>
-      <div class="curry-select-wrap"><span class="curry-select-label" data-en="Choose 2 Curries" data-es="Elija 2 currys" data-hi="2 करी चुनें" data-ja="カレーを2種お選びください" data-ko="커리 2종을 선택하세요">カレーを2種お選びください</span><div class="curry-select-row"><select class="curry-select"><option value="">Select 1st Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Chicken Bharta</option><option>Saag Chicken</option><option>Chicken Tikka Masala</option><option>Kadai Chicken (Boneless)</option><option>Kadai Chicken (Bone-in)</option><option>Keema Curry</option><option>Saag Keema</option><option>Pork Curry</option><option>Saag Pork</option><option>Mutton Curry</option><option>Saag Mutton</option><option>Seafood Curry</option><option>Saag Seafood</option><option>Prawn Curry</option><option>Saag Prawn</option><option>Mix Vegetable Curry</option><option>Aloo Baigan</option><option>Saag Paneer</option><option>Chana Masala</option><option>Butter Paneer</option><option>Dal Curry</option></select><select class="curry-select"><option value="">Select 2nd Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Chicken Bharta</option><option>Saag Chicken</option><option>Chicken Tikka Masala</option><option>Kadai Chicken (Boneless)</option><option>Kadai Chicken (Bone-in)</option><option>Keema Curry</option><option>Saag Keema</option><option>Pork Curry</option><option>Saag Pork</option><option>Mutton Curry</option><option>Saag Mutton</option><option>Seafood Curry</option><option>Saag Seafood</option><option>Prawn Curry</option><option>Saag Prawn</option><option>Mix Vegetable Curry</option><option>Aloo Baigan</option><option>Saag Paneer</option><option>Chana Masala</option><option>Butter Paneer</option><option>Dal Curry</option></select></div></div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを2種お選びください" data-en="Choose any 2 curries" data-hi="2 करी चुनें" data-ko="커리 2종을 선택하세요" data-es="Elija 2 currys">お好きなカレーを2種お選びください</a></div>
       <div class="menu-item-footer"><div><div class="price">¥1,890</div><div class="price-note" data-en="Tax included" data-es="Impuestos incluidos" data-hi="कर सहित" data-ja="税込" data-ko="세금 포함">税込</div></div><span class="includes-tag" data-en="Soft Drink" data-es="Bebida" data-hi="सॉफ्ट ड्रिंक" data-ja="ソフトドリンク" data-ko="소프트 드링크">ソフトドリンク</span></div>
     </div>
   </div>
@@ -219,10 +212,7 @@
     <div class="menu-item-body">
       <h2 data-ja="ガーリックナンセット" data-en="Garlic Naan Set" data-hi="Garlic Naan Set" data-ko="Garlic Naan Set" data-es="Garlic Naan Set">ガーリックナンセット</h2>
       <p class="desc">Garlic Naan · Salad · Fried Egg · Half Rice · Dessert · Soft Drink</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーをお選びください" data-en="Choose Your Curry" data-hi="अपनी करी चुनें" data-ko="커리를 선택하세요" data-es="Elija su Curry">カレーをお選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Butter Chicken Curry</option><option>Pork Curry</option><option>Dal Curry</option><option>Mutton Curry</option><option>Saag Pork Curry</option><option>Seafood Curry</option><option>Mixed Vegetable Curry</option><option>Saag Paneer Curry</option><option>Aloo Baingan Curry</option><option>Keema Curry</option><option>Saag Mutton Curry</option><option>Prawn Curry</option><option>Chana Masala Curry</option><option>Mutton Masala Curry</option><option>Butter Paneer Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを1種お選びください" data-en="Choose any 1 curry" data-hi="1 करी चुनें" data-ko="커리 1종을 선택하세요" data-es="Elija 1 curry">お好きなカレーを1種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥2,180</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -235,10 +225,7 @@
     <div class="menu-item-body">
       <h2 data-ja="お子様セット" data-en="Kids' Set" data-hi="Kids' Set" data-ko="Kids' Set" data-es="Kids' Set">お子様セット</h2>
       <p class="desc">Salad · Mini Naan · Half Rice · Dessert · Soft Drink. For children 12 and under.</p>
-      <div class="curry-select-wrap">
-        <span class="curry-select-label" data-ja="カレーをお選びください" data-en="Choose Your Curry" data-hi="अपनी करी चुनें" data-ko="커리를 선택하세요" data-es="Elija su Curry">カレーをお選びください</span>
-        <select class="curry-select"><option value="">Select Curry</option><option>Chicken Curry</option><option>Keema Curry</option><option>Butter Chicken Curry</option></select>
-      </div>
+      <div class="curry-select-wrap"><a class="set-curry-link" href="#set-curry-choices" data-ja="お好きなカレーを1種お選びください" data-en="Choose any 1 curry" data-hi="1 करी चुनें" data-ko="커리 1종을 선택하세요" data-es="Elija 1 curry">お好きなカレーを1種お選びください</a></div>
       <div class="menu-item-footer">
         <div><div class="price">¥1,090</div><div class="price-note" data-ja="税込" data-en="Tax included" data-hi="कर सहित" data-ko="세금 포함" data-es="Imp. incluidos">税込</div></div>
         <span class="includes-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-ja="デザート＆ドリンク" data-en="Dessert &amp; Drink" data-hi="Dessert &amp; Drink" data-ko="디저트 &amp; 음료" data-es="Postre y Bebida">デザート＆ドリンク</span></span>
@@ -248,6 +235,93 @@
 </div>
 
 <!-- ════════════════════════ SALAD ════════════════════════ -->
+<!-- SHARED DINNER SET CURRY CHOICES -->
+<div id="set-curry-choices" class="shared-curry-choices">
+  <h2 data-ja="セットで選べるカレー" data-en="Curry Choices for Dinner Sets" data-hi="डिनर सेट के लिए करी" data-ko="디너 세트 커리 선택" data-es="Currys para los sets de cena">セットで選べるカレー</h2>
+  <p data-ja="すべてのディナーセットで下記のカレーからお選びいただけます。セットに合わせて1種または2種、お好きなカレーをお選びください。" data-en="All curries below are available with every dinner set. Choose any one or two curries according to your set." data-hi="नीचे दी गई सभी करी हर डिनर सेट के साथ उपलब्ध हैं। अपने सेट के अनुसार कोई भी एक या दो करी चुनें।" data-ko="모든 디너 세트에서 아래의 모든 커리를 선택할 수 있습니다. 세트에 따라 원하는 커리 1종 또는 2종을 선택하세요." data-es="Todos los currys de esta lista están disponibles con cualquier set de cena. Elija uno o dos según su set.">すべてのディナーセットで下記のカレーからお選びいただけます。セットに合わせて1種または2種、お好きなカレーをお選びください。</p>
+  <ul class="shared-curry-list">
+    <li><span class="shared-curry-name" data-ja="チキンカレー" data-en="Chicken Curry">チキンカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="バターチキンカレー" data-en="Butter Chicken Curry">バターチキンカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草チキンカレー" data-en="Saag Chicken Curry">ほうれん草チキンカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="チキンバルタカレー" data-en="Chicken Bharta Curry">チキンバルタカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="チキンティッカマサラ" data-en="Chicken Tikka Masala">チキンティッカマサラ</span></li>
+    <li><span class="shared-curry-name" data-ja="カダイチキン（骨なし）" data-en="Kadai Chicken (Boneless)">カダイチキン（骨なし）</span></li>
+    <li><span class="shared-curry-name" data-ja="カダイチキン（骨付き）" data-en="Kadai Chicken (Bone-in)">カダイチキン（骨付き）</span></li>
+    <li><span class="shared-curry-name" data-ja="キーマカレー" data-en="Keema Curry">キーマカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草キーマカレー" data-en="Saag Keema Curry">ほうれん草キーマカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ポークカレー" data-en="Pork Curry">ポークカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草ポークカレー" data-en="Saag Pork Curry">ほうれん草ポークカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="マトンカレー" data-en="Mutton Curry">マトンカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草マトンカレー" data-en="Saag Mutton Curry">ほうれん草マトンカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="マトンマサラカレー" data-en="Mutton Masala Curry">マトンマサラカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="シーフードカレー" data-en="Seafood Curry">シーフードカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草シーフードカレー" data-en="Saag Seafood Curry">ほうれん草シーフードカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="エビカレー" data-en="Prawn Curry">エビカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草エビカレー" data-en="Saag Prawn Curry">ほうれん草エビカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ミックス野菜カレー" data-en="Mixed Vegetable Curry">ミックス野菜カレー</span></li>
+    <li><span class="shared-curry-name" data-ja="じゃがいもとナスのカレー" data-en="Aloo Baingan Curry">じゃがいもとナスのカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="じゃがいもとカリフラワーのカレー" data-en="Aloo Gobi Curry">じゃがいもとカリフラワーのカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ほうれん草パニールカレー" data-en="Saag Paneer Curry">ほうれん草パニールカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="バターパニールカレー" data-en="Butter Paneer Curry">バターパニールカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="カダイパニールカレー" data-en="Kadai Paneer Curry">カダイパニールカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ひよこ豆のマサラカレー" data-en="Chana Masala Curry">ひよこ豆のマサラカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="ダルカレー" data-en="Dal Curry">ダルカレー</span></li>
+    <li><span class="shared-curry-name" data-ja="日替わりカレー" data-en="Daily Special Curry">日替わりカレー</span></li>
+  </ul>
+</div>
+
+<!-- A LA CARTE CURRIES (original photographs and prices) -->
+<div class="category-section" id="curry">
+  <div class="category-title">
+    <h2><em data-ja="カレー" data-en="Curry" data-hi="करी" data-ko="커리" data-es="Curry">カレー</em></h2>
+    <div class="category-title-line"></div>
+    <span class="category-title-count" data-ja="30品" data-en="30 Items" data-hi="30 आइटम" data-ko="30 품목" data-es="30 Artículos">30品</span>
+  </div>
+</div>
+<div class="spice-note">
+  <div class="spice-note-inner">
+    <div class="spice-icon">🌶</div>
+    <div class="spice-text">
+      <strong data-ja="辛さの調整について" data-en="Spice Level Customisation" data-hi="मसाला स्तर अनुकूलन" data-ko="매운맛 조절" data-es="Nivel de Picante">辛さの調整について</strong>
+      <p data-ja="すべてのカレーはお好みの辛さに調整可能です。ご注文時にスタッフにお申し付けください。" data-en="All curries can be adjusted to your preferred heat level. Please inform your server when ordering." data-hi="सभी करी आपकी पसंद के अनुसार। ऑर्डर करते समय बताएं।" data-ko="모든 커리는 원하시는 맛으로 조절 가능합니다." data-es="Todos los currys se pueden ajustar. Informe a su camarero.">すべてのカレーはお好みの辛さに調整可能です。ご注文時にスタッフにお申し付けください。</p>
+    </div>
+    <div class="spice-levels"><span class="spice-level">🍬 Mild</span><span class="spice-level">🌶️ Medium</span><span class="spice-level">🌶️🌶️ Spicy</span><span class="spice-level">🌶️🌶️🌶️ Hot</span><span class="spice-level">🌶️🌶️🌶️🌶️ Super Hot</span></div>
+  </div>
+</div>
+<div class="menu-grid">
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/butterchicken-curry.jpg" alt="Butter Chicken Curry"></figure><div class="menu-item-body"><h2>Butter Chicken Curry</h2><p class="desc">A rich tomato-cashew sauce with butter and cream — India's most beloved curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chicken-curry.jpg" alt="Chicken Curry"></figure><div class="menu-item-body"><h2>Chicken Curry</h2><p class="desc">Chicken thigh cooked with ginger, onion and garlic paste in a wholesome house spice blend.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagchicken-curry.jpg" alt="Saag Chicken Curry"></figure><div class="menu-item-body"><h2>Saag Chicken Curry</h2><p class="desc">Tender chicken cooked with vibrant spinach, ginger and aromatic spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/keeam-curry.jpg" alt="Keema Curry"></figure><div class="menu-item-body"><h2>Keema Curry</h2><p class="desc">Minced chicken curry with aromatic spices and a satisfying depth of flavour.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagkeema-curry.jpg" alt="Saag Keema Curry"></figure><div class="menu-item-body"><h2>Saag Keema Curry</h2><p class="desc">Minced chicken with fresh spinach in a warmly spiced, nourishing curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickenbharta-curry.jpg" alt="Chicken Bharta Curry"></figure><div class="menu-item-body"><h2>Chicken Bharta Curry</h2><p class="desc">Slow-cooked chicken with roasted ingredients in a smoky, layered curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/pork-curry.jpg" alt="Pork Curry"></figure><div class="menu-item-body"><h2>Pork Curry</h2><p class="desc">Boneless pork with onion, tomato and ginger-garlic paste — bold and satisfying.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Pork</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagpork-curry.jpg" alt="Saag Pork Curry"></figure><div class="menu-item-body"><h2>Saag Pork Curry</h2><p class="desc">Tender pork in a lush spinach-based curry with warming spices.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Pork</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/mutton-curry.jpg" alt="Mutton Curry"></figure><div class="menu-item-body"><h2>Mutton Curry</h2><p class="desc">Boneless lamb slow-cooked with ginger and onion into a mildly spiced, flavourful curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Lamb</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/muttommasala-curry.jpg" alt="Mutton Masala Curry"></figure><div class="menu-item-body"><h2>Mutton Masala Curry</h2><p class="desc">Dry spicy lamb curry cooked with caramelised onions and roasted peppers.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Lamb</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagmutton-curry.jpg" alt="Saag Mutton Curry"></figure><div class="menu-item-body"><h2>Saag Mutton Curry</h2><p class="desc">Spinach curry with tender lamb and a fragrant blend of Indian spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Lamb</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/prown-curry.jpg" alt="Prawn Curry"></figure><div class="menu-item-body"><h2>Prawn Curry</h2><p class="desc">Shrimp in a rich tomato and coconut-based curry — sweet, creamy and aromatic.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Seafood</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/prawn_curry_2020.jpg" alt="Saag Prawn Curry"></figure><div class="menu-item-body"><h2>Saag Prawn Curry</h2><p class="desc">Succulent shrimp in a vibrant spinach curry with warming Indian spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Seafood</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/seafood-curry.jpg" alt="Seafood Curry"></figure><div class="menu-item-body"><h2>Seafood Curry</h2><p class="desc">Shrimp, squid and clams in a cashew-coconut curry base — luxurious and aromatic.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Seafood</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/dal-curry.jpg" alt="Dal Curry"></figure><div class="menu-item-body"><h2>Dal Curry</h2><p class="desc">Mixed lentils slow-simmered with onion, tomato and traditional spices.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chanamasal-curry.jpg" alt="Chana Masala Curry"></figure><div class="menu-item-body"><h2>Chana Masala Curry</h2><p class="desc">Chickpeas slow-cooked with tomato, onion and a bold masala spice base.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagpaneer-curry.jpg" alt="Saag Paneer"></figure><div class="menu-item-body"><h2>Saag Paneer</h2><p class="desc">Fresh paneer cubes in a lush, aromatic spinach curry — a vegetarian classic.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/butterpaneer-curry.jpg" alt="Butter Paneer"></figure><div class="menu-item-body"><h2>Butter Paneer</h2><p class="desc">Paneer cooked in a velvety tomato-cashew butter sauce — rich and indulgent.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/aalubagan-curry.jpg" alt="Aloo Baingan Curry"></figure><div class="menu-item-body"><h2>Aloo Baingan Curry</h2><p class="desc">Potato and eggplant cooked together in a spiced tomato-onion gravy.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/aalugobi-curry.jpg" alt="Aloo Gobi Curry"></figure><div class="menu-item-body"><h2>Aloo Gobi Curry</h2><p class="desc">Potato and cauliflower dry curry — subtly spiced and deeply comforting.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickenmasala.jpeg" alt="Chicken Masala"></figure><div class="menu-item-body"><h2>Chicken Masala</h2><p class="desc">Chicken cooked with egg, onion, bell pepper, tomato, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickentikkamasala.jpeg" alt="Chicken Tikka Masala"></figure><div class="menu-item-body"><h2>Chicken Tikka Masala</h2><p class="desc">Chicken tikka cooked in a rich and spicy curry.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickendopiyaja.jpeg" alt="Chicken Dopiyaza"></figure><div class="menu-item-body"><h2>Chicken Dopiyaza</h2><p class="desc">Chicken and onion cooked in a rich dry-style curry with aromatic spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/kadaimasala.jpeg" alt="Kadai Chicken"></figure><div class="menu-item-body"><h2>Kadai Chicken</h2><p class="desc">Kadai Chicken available with boneless or bone-in chicken, cooked with bell pepper, tomato and aromatic spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Chicken</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/porkmasala.jpeg" alt="Pork Masala"></figure><div class="menu-item-body"><h2>Pork Masala</h2><p class="desc">Pork cooked with onion, tomato, bell pepper, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Pork</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagseefood.jpg" alt="Saag Seafood"></figure><div class="menu-item-body"><h2>Saag Seafood</h2><p class="desc">Mixed seafood cooked with spinach and aromatic Indian spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Seafood</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sausagemasala.jpeg" alt="Sausage Masala"></figure><div class="menu-item-body"><h2>Sausage Masala</h2><p class="desc">Sausage cooked with onion, tomato, bell pepper, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Sausage</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/kababmasala.jpeg" alt="Kabab Masala"></figure><div class="menu-item-body"><h2>Kabab Masala</h2><p class="desc">Kabab cooked with onion, tomato, bell pepper, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Kabab</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/mixvegetablecurry.jpeg" alt="Mix Vegetable Curry"></figure><div class="menu-item-body"><h2>Mix Vegetable Curry</h2><p class="desc">A flavourful curry made with a mix of fresh vegetables.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
+  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/kadaipaneer.jpeg" alt="Kadai Paneer"></figure><div class="menu-item-body"><h2>Kadai Paneer</h2><p class="desc">Paneer cooked with bell pepper, tomato and aromatic kadai spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Veg</span></div></div></div>
+</div>
+
+<!-- ════════════════════════ BIRYANI & RICE ════════════════════════ -->
 <div class="category-section" id="salad">
   <div class="category-title">
     <h2><em data-ja="サラダ" data-en="Salad" data-hi="सलाद" data-ko="샐러드" data-es="Ensalada">サラダ</em></h2>
@@ -327,57 +401,6 @@
 </div>
 
 <!-- ════════════════════════ CURRY ════════════════════════ -->
-<div class="category-section" id="curry">
-  <div class="category-title">
-    <h2><em data-ja="カレー" data-en="Curry" data-hi="करी" data-ko="커리" data-es="Curry">カレー</em></h2>
-    <div class="category-title-line"></div>
-    <span class="category-title-count" data-ja="30品" data-en="30 Items" data-hi="30 आइटम" data-ko="30 품목" data-es="30 Artículos">30品</span>
-  </div>
-</div>
-<div class="spice-note">
-  <div class="spice-note-inner">
-    <div class="spice-icon">🌶</div>
-    <div class="spice-text">
-      <strong data-ja="辛さの調整について" data-en="Spice Level Customisation" data-hi="मसाला स्तर अनुकूलन" data-ko="매운맛 조절" data-es="Nivel de Picante">辛さの調整について</strong>
-      <p data-ja="すべてのカレーはお好みの辛さに調整可能です。ご注文時にスタッフにお申し付けください。" data-en="All curries can be adjusted to your preferred heat level. Please inform your server when ordering." data-hi="सभी करी आपकी पसंद के अनुसार। ऑर्डर करते समय बताएं।" data-ko="모든 커리는 원하시는 맛으로 조절 가능합니다." data-es="Todos los currys se pueden ajustar. Informe a su camarero.">すべてのカレーはお好みの辛さに調整可能です。ご注文時にスタッフにお申し付けください。</p>
-    </div>
-    <div class="spice-levels"><span class="spice-level">🍬 Mild</span><span class="spice-level">🌶️ Medium</span><span class="spice-level">🌶️🌶️ Spicy</span><span class="spice-level">🌶️🌶️🌶️ Hot</span><span class="spice-level">🌶️🌶️🌶️🌶️ Super Hot</span></div>
-  </div>
-</div>
-<div class="menu-grid">
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/butterchicken-curry.jpg" alt="Butter Chicken Curry"></figure><div class="menu-item-body"><h2>Butter Chicken Curry</h2><p class="desc">A rich tomato-cashew sauce with butter and cream — India's most beloved curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chicken-curry.jpg" alt="Chicken Curry"></figure><div class="menu-item-body"><h2>Chicken Curry</h2><p class="desc">Chicken thigh cooked with ginger, onion and garlic paste in a wholesome house spice blend.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagchicken-curry.jpg" alt="Saag Chicken Curry"></figure><div class="menu-item-body"><h2>Saag Chicken Curry</h2><p class="desc">Tender chicken cooked with vibrant spinach, ginger and aromatic spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/keeam-curry.jpg" alt="Keema Curry"></figure><div class="menu-item-body"><h2>Keema Curry</h2><p class="desc">Minced chicken curry with aromatic spices and a satisfying depth of flavour.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagkeema-curry.jpg" alt="Saag Keema Curry"></figure><div class="menu-item-body"><h2>Saag Keema Curry</h2><p class="desc">Minced chicken with fresh spinach in a warmly spiced, nourishing curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickenbharta-curry.jpg" alt="Chicken Bharta Curry"></figure><div class="menu-item-body"><h2>Chicken Bharta Curry</h2><p class="desc">Slow-cooked chicken with roasted ingredients in a smoky, layered curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/pork-curry.jpg" alt="Pork Curry"></figure><div class="menu-item-body"><h2>Pork Curry</h2><p class="desc">Boneless pork with onion, tomato and ginger-garlic paste — bold and satisfying.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Pork</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagpork-curry.jpg" alt="Saag Pork Curry"></figure><div class="menu-item-body"><h2>Saag Pork Curry</h2><p class="desc">Tender pork in a lush spinach-based curry with warming spices.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Pork</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/mutton-curry.jpg" alt="Mutton Curry"></figure><div class="menu-item-body"><h2>Mutton Curry</h2><p class="desc">Boneless lamb slow-cooked with ginger and onion into a mildly spiced, flavourful curry.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Lamb</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/muttommasala-curry.jpg" alt="Mutton Masala Curry"></figure><div class="menu-item-body"><h2>Mutton Masala Curry</h2><p class="desc">Dry spicy lamb curry cooked with caramelised onions and roasted peppers.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Lamb</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagmutton-curry.jpg" alt="Saag Mutton Curry"></figure><div class="menu-item-body"><h2>Saag Mutton Curry</h2><p class="desc">Spinach curry with tender lamb and a fragrant blend of Indian spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Lamb</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/prown-curry.jpg" alt="Prawn Curry"></figure><div class="menu-item-body"><h2>Prawn Curry</h2><p class="desc">Shrimp in a rich tomato and coconut-based curry — sweet, creamy and aromatic.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Seafood</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/prawn_curry_2020.jpg" alt="Saag Prawn Curry"></figure><div class="menu-item-body"><h2>Saag Prawn Curry</h2><p class="desc">Succulent shrimp in a vibrant spinach curry with warming Indian spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Seafood</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/seafood-curry.jpg" alt="Seafood Curry"></figure><div class="menu-item-body"><h2>Seafood Curry</h2><p class="desc">Shrimp, squid and clams in a cashew-coconut curry base — luxurious and aromatic.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Seafood</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/dal-curry.jpg" alt="Dal Curry"></figure><div class="menu-item-body"><h2>Dal Curry</h2><p class="desc">Mixed lentils slow-simmered with onion, tomato and traditional spices.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chanamasal-curry.jpg" alt="Chana Masala Curry"></figure><div class="menu-item-body"><h2>Chana Masala Curry</h2><p class="desc">Chickpeas slow-cooked with tomato, onion and a bold masala spice base.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagpaneer-curry.jpg" alt="Saag Paneer"></figure><div class="menu-item-body"><h2>Saag Paneer</h2><p class="desc">Fresh paneer cubes in a lush, aromatic spinach curry — a vegetarian classic.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/butterpaneer-curry.jpg" alt="Butter Paneer"></figure><div class="menu-item-body"><h2>Butter Paneer</h2><p class="desc">Paneer cooked in a velvety tomato-cashew butter sauce — rich and indulgent.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/aalubagan-curry.jpg" alt="Aloo Baingan Curry"></figure><div class="menu-item-body"><h2>Aloo Baingan Curry</h2><p class="desc">Potato and eggplant cooked together in a spiced tomato-onion gravy.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/aalugobi-curry.jpg" alt="Aloo Gobi Curry"></figure><div class="menu-item-body"><h2>Aloo Gobi Curry</h2><p class="desc">Potato and cauliflower dry curry — subtly spiced and deeply comforting.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickenmasala.jpeg" alt="Chicken Masala"></figure><div class="menu-item-body"><h2>Chicken Masala</h2><p class="desc">Chicken cooked with egg, onion, bell pepper, tomato, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickentikkamasala.jpeg" alt="Chicken Tikka Masala"></figure><div class="menu-item-body"><h2>Chicken Tikka Masala</h2><p class="desc">Chicken tikka cooked in a rich and spicy curry.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/chickendopiyaja.jpeg" alt="Chicken Dopiyaza"></figure><div class="menu-item-body"><h2>Chicken Dopiyaza</h2><p class="desc">Chicken and onion cooked in a rich dry-style curry with aromatic spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/kadaimasala.jpeg" alt="Kadai Chicken"></figure><div class="menu-item-body"><h2>Kadai Chicken</h2><p class="desc">Kadai Chicken available with boneless or bone-in chicken, cooked with bell pepper, tomato and aromatic spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Chicken</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/porkmasala.jpeg" alt="Pork Masala"></figure><div class="menu-item-body"><h2>Pork Masala</h2><p class="desc">Pork cooked with onion, tomato, bell pepper, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Pork</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sagseefood.jpg" alt="Saag Seafood"></figure><div class="menu-item-body"><h2>Saag Seafood</h2><p class="desc">Mixed seafood cooked with spinach and aromatic Indian spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Seafood</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/sausagemasala.jpeg" alt="Sausage Masala"></figure><div class="menu-item-body"><h2>Sausage Masala</h2><p class="desc">Sausage cooked with onion, tomato, bell pepper, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Sausage</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/kababmasala.jpeg" alt="Kabab Masala"></figure><div class="menu-item-body"><h2>Kabab Masala</h2><p class="desc">Kabab cooked with onion, tomato, bell pepper, cashew nuts, cream, butter and spices.</p><div class="menu-item-footer"><div><div class="price">¥1,390</div></div><span class="includes-tag">Kabab</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/mixvegetablecurry.jpeg" alt="Mix Vegetable Curry"></figure><div class="menu-item-body"><h2>Mix Vegetable Curry</h2><p class="desc">A flavourful curry made with a mix of fresh vegetables.</p><div class="menu-item-footer"><div><div class="price">¥1,190</div></div><span class="includes-tag">Veg</span></div></div></div>
-  <div class="menu-item"><figure><img src="https://pub-854433fbc85d46beb7ce22ddc1e712e9.r2.dev/seaside/images/kadaipaneer.jpeg" alt="Kadai Paneer"></figure><div class="menu-item-body"><h2>Kadai Paneer</h2><p class="desc">Paneer cooked with bell pepper, tomato and aromatic kadai spices.</p><div class="menu-item-footer"><div><div class="price">¥1,290</div></div><span class="includes-tag">Veg</span></div></div></div>
-</div>
-
-<!-- ════════════════════════ BIRYANI & RICE ════════════════════════ -->
 <div class="category-section" id="rice">
   <div class="category-title">
     <h2><span data-ja="ビリヤニ" data-en="Biryani" data-hi="बिरयानी" data-ko="비리야니" data-es="Biryani">ビリヤニ</span> <em data-ja="＆ ライス" data-en="&amp; Rice" data-hi="और चावल" data-ko="&amp; 라이스" data-es="y Arroz">＆ ライス</em></h2>
